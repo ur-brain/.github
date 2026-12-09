@@ -1,0 +1,48 @@
+# Shared development environment for tree_haver.
+# Local overrides belong in .env.local (loaded via dotenvy through mise).
+
+[env]
+FORGE_ORG = "ur-brain"
+KJ_GH_USER = "pboling"
+KJ_GL_USER = "pboling"
+KJ_CB_USER = "pboling"
+KJ_SH_USER = "galtzo"
+KJ_FUNDING_PATREON = "galtzo"
+KJ_FUNDING_KOFI = "pboling"
+KJ_FUNDING_PAYPAL = "peterboling"
+KJ_FUNDING_BUYMEACOFFEE = "pboling"
+KJ_FUNDING_POLAR = "pboling"
+KJ_FUNDING_LIBERAPAY = "pboling"
+KJ_FUNDING_ISSUEHUNT = "pboling"
+KJ_SOCIAL_MASTODON = "galtzo"
+KJ_SOCIAL_BLUESKY = "galtzo.com"
+KJ_SOCIAL_LINKTREE = "galtzo"
+KJ_SOCIAL_DEVTO = "galtzo"
+KJ_AUTHOR_ORCID = "0009-0008-8519-441X"
+KJ_AUTHOR_EMAIL = "floss@galtzo.com"
+KJ_AUTHOR_DOMAIN = "galtzo.com"
+KJ_AUTHOR_NAME = "Peter H. Boling"
+KJ_AUTHOR_GIVEN_NAMES = "Peter H."
+KJ_AUTHOR_FAMILY_NAMES = "Boling"
+VENDOR_GEM_DIR="/home/pboling/src/ur-brain"
+
+[tasks.deps-local]
+raw = true
+description = "Update dependencies using local family checkouts"
+run = "UR_BRAIN_DEV={{config_root}} KETTLE_DEV_DEV={{config_root}}/../kettle-dev kettle-family bup --execute --no-commit"
+
+[tasks.deps-release]
+raw = true
+description = "Update released dependencies and commit lockfiles"
+run = "UR_BRAIN_DEV=false KETTLE_DEV_DEV=false kettle-family bup --execute --commit"
+
+[tasks.release]
+description = "Publish the family; pass release options after --"
+raw = true
+run = "UR_BRAIN_DEV={{config_root}} kettle-family release --execute --publish --secrets-provider op"
+
+[tools]
+ruby = "4.0.10"
+
+[task_config]
+includes = ["mise-family.tasks.toml"]

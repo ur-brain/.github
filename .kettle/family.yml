@@ -1,0 +1,33 @@
+family:
+  name: ur-brain
+  mode: sibling_repos
+  local_path_env: UR_BRAIN_DEV
+
+release:
+  graph_contract: registry_only
+
+members:
+  exclude:
+    - ur_brain-adapters-ruby/**
+    - ur_brain-mcp/**
+    - ur_brain-web-design-language/**
+    - ur_brain-claude-code/**
+    - ur_brain-hermes/**
+    - ur_brain-nemoclaw/**
+    - ur_brain-openclaw/**
+    - ur_brain-paperclip/**
+    - ur_brain-picoclaw/**
+  roots:
+    - ur_brain
+    - ur_brain-bench
+    - ur_brain-web
+  order:
+    mode: dependency
+    hints:
+      - ur_brain
+      - ur_brain-bench
+      - ur_brain-web
+
+pre_release:
+  image_url_skip_patterns:
+    - https://img.shields.io/*
