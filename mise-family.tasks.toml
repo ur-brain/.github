@@ -36,6 +36,11 @@ description = "Report changelog release state for every family member"
 raw = true
 run = "bundle exec kettle-family release-state"
 
+[ci]
+description = "Monitor GitHub Actions CI for the current branch across family members"
+raw = true
+run = "bundle exec kettle-family ci"
+
 [template]
 description = "Apply kettle-jem templates across family members"
 raw = true
@@ -50,6 +55,11 @@ run = "bundle exec kettle-family bump --execute"
 description = "Add a structured entry to the family changelog"
 raw = true
 run = "bundle exec kettle-family add-changelog --execute"
+
+[sync-root]
+description = "Sync canonical family-root tooling from the org .github checkout; pass --check after -- to audit drift"
+raw = true
+run = "bundle exec kettle-family sync-root"
 
 [install]
 description = "Run family install"
